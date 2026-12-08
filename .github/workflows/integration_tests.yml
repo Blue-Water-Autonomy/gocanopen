@@ -1,6 +1,10 @@
 name: Integration tests with python
 
-on: [push]
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
 
 jobs:
   build:
