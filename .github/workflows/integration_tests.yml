@@ -72,10 +72,13 @@ jobs:
           pip install -r ./tests/requirements.txt
           pip install ./virtualcan/python
 
+      - name: Build test node
+        run: go build -o "$RUNNER_TEMP/test-node" ./examples/test
+
       - name: Run python integration tests
         run: |
           nohup ~/vcan/virtualcan --port 18889 &
-          nohup go run ./examples/test &
+          nohup "$RUNNER_TEMP/test-node" &
           sleep 15
           python -m pytest ./tests/test_sdo.py -v
           python -m pytest ./tests/test_pdo.py -v
